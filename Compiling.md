@@ -1,3 +1,11 @@
+### Universal FAT
+for the target scheme, select secp256k1-lib-universal and any target (doesnt matter)
+
+Now you can use this on iphone and simulator.  However, before you publish to the app store, you must strip simulator builds:
+
+lipo -remove x86_64 ./secp256k1_lib.framework/secp256k1_lib -output ./secp256k1_lib.framework/secp256k1_lib-release
+lipo -remove i386 ./secp256k1_lib.framework/secp256k1_lib -output ./secp256k1_lib.framework/secp256k1_lib-release
+
 ### Compiling underlying libs
 
 Brew install autoconf
